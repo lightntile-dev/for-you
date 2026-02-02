@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Riva 💖</title>
+<style>
+    body {
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    .box {
+        background: white;
+        padding: 35px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        position: relative;
+    }
+
+    h1 {
+        color: #e60073;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 12px 28px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+    }
+
+    #yes {
+        background: #ff4d88;
+        color: white;
+    }
+
+    #no {
+        background: #ddd;
+        position: absolute;
+    }
+
+    img {
+        max-width: 260px;
+        margin-top: 20px;
+        border-radius: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box" id="questionBox">
+    <h1>💖 Riva, will you be my Valentine? 💖</h1>
+    <button id="yes">YES 😍</button>
+    <button id="no">NO 🙄</button>
+</div>
+
+<div class="box" id="answerBox" style="display:none;">
+    <h1>🥰 BEST DECISION EVER, Riva! 🥰</h1>
+    <p>You just made my heart very happy ❤️</p>
+    <img src="https://i.imgflip.com/4/3lmzyx.jpg" alt="Cute Meme">
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    document.getElementById("yes").addEventListener("click", () => {
+        document.getElementById("questionBox").style.display = "none";
+        document.getElementById("answerBox").style.display = "block";
+    });
+</script>
+
+</body>
+</html>
